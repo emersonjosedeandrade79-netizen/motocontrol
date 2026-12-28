@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Controle pessoal de abastecimento e autonomia da motocicleta.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>MotoControl — Meu Consumo</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">MC</div>
+    <div><div class="brand">MotoControl</div><div class="subbrand">MEU CONSUMO</div></div>
+    <button id="installBtn" class="ghost small hidden" type="button">Instalar</button>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div class="eyebrow">AUTONOMIA ESTIMADA DISPONÍVEL</div>
+      <div class="range-line"><strong id="rangeKm">0</strong><span>km</span></div>
+      <div class="hero-foot"><span id="rangeLiters">0,00 L estimados</span><span id="consumptionLabel">20 km/l</span></div>
+      <div class="meter"><div id="meterFill"></div></div>
+      <p id="rangeNote" class="muted">Registre seu primeiro abastecimento para começar.</p>
+    </section>
+
+    <section class="stats-grid">
+      <article class="card stat"><span>Último abastecimento</span><strong id="lastFuel">—</strong><small id="lastFuelDate">Nenhum registro</small></article>
+      <article class="card stat"><span>Gasto no mês</span><strong id="monthSpend">R$ 0,00</strong><small id="monthLiters">0,00 litros</small></article>
+    </section>
+
+    <section class="actions">
+      <button class="primary" id="openFuel">＋ Novo abastecimento</button>
+      <button class="secondary" id="openHistory">Ver histórico</button>
+    </section>
+
+    <section class="card section-card">
+      <div class="section-heading"><div><div class="eyebrow">CONTROLE</div><h2>Como está o cálculo?</h2></div><button id="settingsBtn" class="icon-btn" aria-label="Configurações">⚙</button></div>
+      <div class="calc-row"><span>Sobra do ciclo anterior</span><strong id="carryKm">0 km</strong></div>
+      <div class="calc-row"><span>Autonomia adicionada</span><strong id="addedKm">0 km</strong></div>
+      <div class="calc-row"><span>Quilômetros no ciclo atual</span><strong id="cycleKm">0 km</strong></div>
+      <p class="hint">A autonomia é uma estimativa baseada no consumo configurado. Mantenha uma margem de segurança.</p>
+    </section>
+
+    <section id="fuelPanel" class="card section-card hidden">
+      <div class="section-heading"><div><div class="eyebrow">REGISTRO</div><h2 id="fuelTitle">Novo abastecimento</h2></div><button class="icon-btn" id="closeFuel" aria-label="Fechar">✕</button></div>
+      <form id="fuelForm">
+        <input type="hidden" id="editId">
+        <label>Data do abastecimento<input id="fuelDate" type="date" required></label>
+        <div class="form-grid">
+          <label>Valor pago (R$)<input id="fuelCost" type="number" min="0" step="0.01" placeholder="Ex.: 30,00" required></label>
+          <label>Litros abastecidos<input id="fuelLiters" type="number" min="0.01" step="0.01" placeholder="Ex.: 5" required></label>
+        </div>
+        <label>Quilômetros rodados desde o abastecimento anterior<input id="fuelKm" type="number" min="0" step="0.1" placeholder="Ex.: 75" required></label>
+        <label>Observações (opcional)<input id="fuelNotes" type="text" maxlength="120" placeholder="Ex.: posto / observação"></label>
+        <div id="preview" class="preview">Informe valor, litros e quilômetros para visualizar o cálculo.</div>
+        <div class="form-actions"><button type="button" class="secondary" id="cancelFuel">Cancelar</button><button class="primary" type="submit">Salvar abastecimento</button></div>
+      </form>
+    </section>
+
+    <section id="historyPanel" class="card section-card hidden">
+      <div class="section-heading"><div><div class="eyebrow">SEUS REGISTROS</div><h2>Histórico</h2></div><button class="icon-btn" id="closeHistory" aria-label="Fechar">✕</button></div>
+      <div id="historyList" class="history-list"></div>
+      <div class="backup-actions"><button class="secondary" id="exportCsv">Exportar CSV</button><button class="secondary" id="backupJson">Fazer backup</button><label class="secondary file-label">Restaurar backup<input id="restoreJson" type="file" accept="application/json"></label></div>
+      <p class="hint">Ao editar ou excluir um abastecimento, os cálculos dos registros seguintes serão refeitos em ordem cronológica.</p>
+    </section>
+
+    <section id="settingsPanel" class="card section-card hidden">
+      <div class="section-heading"><div><div class="eyebrow">PERSONALIZAÇÃO</div><h2>Configurações</h2></div><button class="icon-btn" id="closeSettings" aria-label="Fechar">✕</button></div>
+      <form id="settingsForm">
+        <label>Consumo médio (km por litro)<input id="consumptionInput" type="number" min="1" max="100" step="0.1" required></label>
+        <label>Autonomia inicial estimada (km)<input id="initialRange" type="number" min="0" step="0.1" required></label>
+        <p class="hint">Use a autonomia inicial somente na primeira configuração, se já houver combustível no tanque. Se começar com tanque sem combustível estimado, informe zero.</p>
+        <button class="primary" type="submit">Salvar configurações</button>
+      </form>
+    </section>
+    <footer>Feito para uso pessoal · Os dados ficam neste aparelho</footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
