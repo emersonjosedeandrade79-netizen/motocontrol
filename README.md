@@ -15,3 +15,7 @@ Envie os arquivos atualizados para a raiz do repositório GitHub e confirme as a
 
 ## Importante
 Os dados ficam no navegador/aparelho. Faça backup regularmente. A autonomia é estimada e não substitui a verificação física do combustível.
+
+- Cabeçalho com a identificação da Honda Falcon NX400 ao lado do nome do aplicativo.
+- Gráficos com datas nos eixos e detalhes do abastecimento ao tocar/clicar nas barras.
+- Total gasto no ano selecionado no relatório financeiro.

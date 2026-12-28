@@ -12,8 +12,14 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-mark">MC</div>
-    <div><div class="brand">MotoControl</div><div class="subbrand">FALCON NX400 · ANO 2000</div></div>
+    <div class="brand-group">
+      <div class="brand-mark">MC</div>
+      <div class="brand-copy"><div class="brand">MotoControl</div><div class="subbrand">MEU CONSUMO</div></div>
+    </div>
+    <div class="bike-header">
+      <div class="bike-header-copy"><div class="eyebrow">MINHA MOTOCICLETA</div><strong>HONDA FALCON NX400</strong><span>ANO 2000 · GASOLINA</span></div>
+      <div class="bike-emblem">NX<br><b>400</b></div>
+    </div>
     <button id="installBtn" class="ghost small hidden" type="button">Instalar</button>
   </header>
 
@@ -33,10 +39,6 @@
 
 
 
-    <section class="card section-card bike-card">
-      <div class="bike-title"><div><div class="eyebrow">MINHA MOTOCICLETA</div><h2>HONDA FALCON NX400</h2><span>ANO 2000 · GASOLINA</span></div><div class="bike-emblem">NX<br><b>400</b></div></div>
-    </section>
-
     <section class="card section-card charts-card">
       <div class="section-heading"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Últimos 10 abastecimentos</h2></div></div>
       <div id="fuelCharts" class="charts-stack"></div>
@@ -49,6 +51,7 @@
         <label>Ano<select id="reportYear"></select></label>
       </div>
       <div class="month-total"><span>Total gasto no mês selecionado</span><strong id="selectedMonthTotal">R$ 0,00</strong></div>
+      <div class="year-total"><span>Total gasto no ano selecionado</span><strong id="selectedYearTotal">R$ 0,00</strong></div>
       <div id="monthlyChart" class="monthly-chart"></div>
       <div class="month-stats"><span id="selectedMonthLiters">0,00 litros</span><span id="selectedMonthCount">0 abastecimentos</span></div>
     </section>
