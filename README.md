@@ -1,16 +1,17 @@
 # MotoControl — Meu Consumo
 
-Aplicativo pessoal em português para controle de abastecimentos e autonomia estimada da motocicleta.
+Aplicativo pessoal em português para controle de abastecimentos e autonomia estimada da Honda Falcon NX400, ano 2000.
 
-## Publicar no GitHub Pages
-1. Envie todos os arquivos desta pasta para a raiz do repositório.
-2. No GitHub, abra **Settings > Pages**.
-3. Em **Build and deployment**, selecione **Deploy from a branch**.
-4. Selecione a branch **main** e a pasta **/(root)** e clique em **Save**.
-5. Aguarde a publicação e abra o endereço informado pelo GitHub.
+## Publicar atualização
+Envie os arquivos atualizados para a raiz do repositório GitHub e confirme as alterações. O GitHub Pages publicará a nova versão automaticamente.
+
+## Recursos
+- Autonomia acumulada estimada com consumo configurável (padrão 20 km/l).
+- Alertas: verde acima de 60 km; amarelo de 36 a 60 km; vermelho abaixo de 36 km.
+- Gráficos dos últimos 10 abastecimentos: litros, valor pago e preço por litro.
+- Relatório mensal com seletor de mês/ano e gráfico dos últimos 12 meses.
+- Histórico, edição, exclusão, CSV e backup/restauração JSON.
+- Armazenamento local IndexedDB e cache PWA.
 
 ## Importante
-- O aplicativo usa IndexedDB no navegador deste aparelho.
-- Faça backups regulares em JSON.
-- O Service Worker/PWA requer HTTPS (GitHub Pages fornece HTTPS).
-- A autonomia é estimada a partir do consumo configurado.
+Os dados ficam no navegador/aparelho. Faça backup regularmente. A autonomia é estimada e não substitui a verificação física do combustível.
