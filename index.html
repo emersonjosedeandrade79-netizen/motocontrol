@@ -25,11 +25,26 @@
 
   <main class="container">
     <section class="hero card">
-      <div class="eyebrow">AUTONOMIA ESTIMADA DISPONÍVEL</div>
-      <div class="range-line"><strong id="rangeKm">0</strong><span>km</span></div>
-      <div class="hero-foot"><span id="rangeLiters">0,00 L estimados</span><span id="consumptionLabel">20 km/l</span></div>
-      <div class="meter"><div id="meterFill"></div></div>
-      <p id="rangeNote" class="muted">Registre seu primeiro abastecimento para começar.</p>
+      <div class="hero-heading"><div class="eyebrow">PAINEL DE AUTONOMIA</div><span class="hero-consumption" id="consumptionLabel">20 km/l</span></div>
+      <div class="hero-columns">
+        <div class="hero-pane current-range">
+          <div class="pane-label">AUTONOMIA ESTIMADA DISPONÍVEL</div>
+          <div class="range-line"><strong id="rangeKm">0</strong><span>km</span></div>
+          <div class="hero-foot"><span id="rangeLiters">0,00 L estimados</span></div>
+          <div class="meter"><div id="meterFill"></div></div>
+          <p id="rangeNote" class="muted">Registre seu primeiro abastecimento para começar.</p>
+          <div class="last-fuel-box"><div class="last-fuel-heading">ÚLTIMO ABASTECIMENTO</div><div class="last-fuel-main"><strong id="heroLastCost">—</strong><span id="heroLastDate">Nenhum registro</span></div><div class="last-fuel-meta"><span id="heroLastLiters">—</span><span id="heroLastPrice">—</span></div></div>
+        </div>
+        <div class="hero-pane range-calculator">
+          <div class="calc-heading"><span class="calc-icon">↗</span><div><div class="pane-label">CALCULADORA DE AUTONOMIA</div><span class="calc-subtitle">Consulta rápida · não altera seu histórico</span></div></div>
+          <label for="quickKm" class="quick-label">KM rodados desde o último abastecimento</label>
+          <div class="quick-input-wrap"><input id="quickKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Ex.: 77,6"><span>km</span></div>
+          <div class="quick-result-label">AUTONOMIA RESTANTE ESTIMADA</div>
+          <div class="quick-result-line"><strong id="quickRemaining">—</strong><span>km</span></div>
+          <div id="quickStatus" class="quick-status">Informe os quilômetros rodados</div>
+          <div class="quick-formula" id="quickFormula">A conta usará a autonomia disponível no painel.</div>
+        </div>
+      </div>
     </section>
 
     <section class="stats-grid">

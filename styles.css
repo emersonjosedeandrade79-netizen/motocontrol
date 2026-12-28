@@ -38,3 +38,30 @@
 .year-total{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;padding:13px;border-radius:12px;background:#1b2b42;border:1px solid #30435d}
 .year-total span{font-size:12px;color:#c3d1e2}
 .year-total strong{font-size:20px;color:#8fc5ff}
+
+/* MotoControl 2.3 — painel dividido */
+.hero{padding:22px;background:radial-gradient(circle at 88% 5%,#174c37 0,#142b2b 35%,#121c2d 78%)}
+.hero-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hero-consumption{font-size:12px;color:#c1d7cc;font-weight:700;padding:6px 10px;border:1px solid #315b49;border-radius:99px}
+.hero-columns{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px}
+.hero-pane{min-width:0;border:1px solid #2b4650;border-radius:16px;padding:17px;background:#0d1927aa}
+.current-range{background:linear-gradient(145deg,#123b2b88,#102332aa)}
+.range-calculator{background:linear-gradient(145deg,#192b40,#101d2c);display:flex;flex-direction:column}
+.pane-label{font-size:10px;letter-spacing:1.2px;font-weight:850;color:#b7c9c6}
+.current-range .range-line{margin:9px 0 0}.current-range .range-line strong{font-size:clamp(54px,9vw,78px);letter-spacing:-4px}
+.current-range .hero-foot{margin:6px 0 10px}.current-range .meter{height:8px}.current-range .muted{min-height:30px;margin:9px 0 12px}
+.last-fuel-box{border-top:1px solid #315044;padding-top:11px;margin-top:auto}
+.last-fuel-heading{font-size:9px;letter-spacing:1.1px;color:#9bb9aa;font-weight:800;margin-bottom:7px}
+.last-fuel-main{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.last-fuel-main strong{font-size:20px;color:#f5f8fb}.last-fuel-main span{font-size:11px;color:#aab9c8}
+.last-fuel-meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;color:#b6c9bf}
+.calc-heading{display:flex;align-items:center;gap:10px;margin-bottom:17px}.calc-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#183d31;color:#64e79b;font-size:20px;font-weight:900}
+.calc-subtitle{display:block;color:#91a5b9;font-size:10px;margin-top:3px}.quick-label{font-size:12px;color:#dce6f3;line-height:1.4;margin-bottom:7px}
+.quick-input-wrap{display:flex;align-items:center;gap:8px;border:1px solid #3b526c;background:#0b1523;border-radius:12px;padding:0 12px}
+.quick-input-wrap input{border:0;background:transparent;margin:0;padding:13px 0;font-size:22px;font-weight:800;min-width:0}.quick-input-wrap input:focus{outline:0}.quick-input-wrap span{color:#9fb0c3;font-size:13px}
+.quick-result-label{font-size:9px;letter-spacing:1px;font-weight:800;color:#a8bacb;margin-top:18px}
+.quick-result-line{display:flex;align-items:baseline;gap:7px;margin-top:3px}.quick-result-line strong{font-size:clamp(34px,6vw,48px);line-height:1.1;letter-spacing:-2px;color:#55e695;font-variant-numeric:tabular-nums}
+.quick-result-line strong.warning{color:#ffd34e}.quick-result-line strong.danger{color:#ff737d}.quick-result-line strong.normal{color:#55e695}.quick-result-line span{color:#c5d7e8;font-size:16px}
+.quick-status{display:inline-flex;align-self:flex-start;margin-top:10px;padding:6px 9px;border-radius:99px;background:#26364d;color:#d5e1ef;font-size:9px;font-weight:900;letter-spacing:.5px}
+.quick-status.normal{background:#123d2a;color:#70e9a3}.quick-status.warning{background:#493a12;color:#ffdc70}.quick-status.danger{background:#491d24;color:#ff9299}
+.quick-formula{font-size:10px;line-height:1.5;color:#91a5b9;margin-top:auto;padding-top:12px}
+@media(max-width:620px){.hero{padding:15px}.hero-columns{grid-template-columns:1fr;gap:10px}.hero-pane{padding:14px}.current-range .range-line strong{font-size:64px}.current-range .muted{min-height:0}.range-calculator{min-height:250px}.quick-result-line strong{font-size:42px}}
