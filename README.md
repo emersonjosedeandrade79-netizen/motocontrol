@@ -19,3 +19,15 @@ Os dados ficam no navegador/aparelho. Faça backup regularmente. A autonomia é 
 - Cabeçalho com a identificação da Honda Falcon NX400 ao lado do nome do aplicativo.
 - Gráficos com datas nos eixos e detalhes do abastecimento ao tocar/clicar nas barras.
 - Total gasto no ano selecionado no relatório financeiro.
+
+- Painel de quilometragem: total acumulado, km registrados nesta semana e neste mês.
+- Custo médio por quilômetro calculado pelo gasto total com combustível dividido pelos quilômetros registrados.
+- O resumo semanal/mensal atribui cada intervalo de km à data do abastecimento em que foi informado; por isso é uma referência aproximada, não um diário de percurso.
+
+## Manutenção (versão 3.0)
+- Controle de troca de óleo por quilometragem acumulada, com data, quantidade, tipo, intervalo previsto, custo opcional e observações.
+- Próxima troca = km acumulados no lançamento + intervalo informado; restante recalculado conforme novos abastecimentos.
+- Outras manutenções registram data, serviço, local, valor, observações e km acumulados no momento do serviço; dias e km decorridos são atualizados automaticamente.
+- Investimento em manutenção soma os custos informados de óleo e demais serviços.
+- Os dados permanecem no IndexedDB local e são incluídos no backup JSON.
+- Alertas de óleo são indicadores de acompanhamento; respeite o manual do fabricante e as condições de uso.

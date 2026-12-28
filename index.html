@@ -48,8 +48,18 @@
     </section>
 
     <section class="stats-grid">
-      <article class="card stat"><span>Último abastecimento</span><strong id="lastFuel">—</strong><small id="lastFuelDate">Nenhum registro</small></article>
-      <article class="card stat"><span>Gasto no mês</span><strong id="monthSpend">R$ 0,00</strong><small id="monthLiters">0,00 litros</small></article>
+      <article class="card stat"><span>Gasto com gasolina no mês</span><strong id="monthSpend">R$ 0,00</strong><small id="monthLiters">0,00 litros</small></article>
+      <article class="card stat"><span>Custo médio por quilômetro</span><strong id="costPerKm">—</strong><small>Gasto total ÷ quilômetros registrados</small></article>
+    </section>
+
+    <section class="card section-card mileage-card">
+      <div class="section-heading"><div><div class="eyebrow">MINHA QUILOMETRAGEM</div><h2>Controle de quilômetros rodados</h2></div><span class="mileage-icon">KM</span></div>
+      <div class="mileage-total"><strong id="totalKm">0 km</strong><span>Total acumulado registrado</span></div>
+      <div class="mileage-periods">
+        <div class="mileage-period"><span>Esta semana</span><strong id="weekKm">0 km</strong></div>
+        <div class="mileage-period"><span>Este mês</span><strong id="periodMonthKm">0 km</strong></div>
+      </div>
+      <p class="mileage-note">Os quilômetros são somados a partir dos registros informados em cada abastecimento. Para os resumos semanais e mensais, cada intervalo é contabilizado na data do abastecimento em que foi informado.</p>
     </section>
 
 
@@ -69,6 +79,57 @@
       <div class="year-total"><span>Total gasto no ano selecionado</span><strong id="selectedYearTotal">R$ 0,00</strong></div>
       <div id="monthlyChart" class="monthly-chart"></div>
       <div class="month-stats"><span id="selectedMonthLiters">0,00 litros</span><span id="selectedMonthCount">0 abastecimentos</span></div>
+    </section>
+
+    <section class="card section-card maintenance-section">
+      <div class="section-heading"><div><div class="eyebrow">CUIDADOS COM A FALCON</div><h2>Central de manutenção</h2></div><span class="maintenance-icon">🔧</span></div>
+      <div class="oil-panel">
+        <div class="maintenance-panel-heading"><div><span class="maintenance-kicker">CONTROLE POR QUILOMETRAGEM</span><h3>Troca de óleo</h3></div><span id="oilAlert" class="maintenance-badge normal">Sem registro</span></div>
+        <div class="oil-main-grid">
+          <div class="oil-next"><span>PRÓXIMA TROCA PREVISTA</span><strong id="oilNextAt">—</strong><small>quilometragem acumulada</small></div>
+          <div class="oil-remaining"><span>FALTAM PARA A TROCA</span><strong id="oilRemaining">—</strong><small id="oilRemainingCaption">Registre a primeira troca</small></div>
+        </div>
+        <div class="oil-details" id="oilDetails">Cadastre sua primeira troca de óleo para iniciar o acompanhamento.</div>
+        <button class="primary maintenance-action" id="openOil">＋ Registrar troca de óleo</button>
+        <div class="oil-history-wrap"><div class="maintenance-kicker">TROCAS ANTERIORES</div><div id="oilHistoryList" class="oil-history-list"><p class="muted">Nenhuma troca anterior registrada.</p></div></div>
+      </div>
+      <div class="maintenance-subheading"><div><div class="eyebrow">HISTÓRICO DE SERVIÇOS</div><h3>Outras manutenções</h3></div><button class="secondary small" id="openService">＋ Novo serviço</button></div>
+      <div class="maintenance-finance">
+        <div><span>Investimento em manutenção</span><strong id="maintenanceTotal">R$ 0,00</strong></div>
+        <div><span>Serviços registrados</span><strong id="maintenanceCount">0</strong></div>
+      </div>
+      <div id="serviceList" class="service-list"><p class="muted">Nenhum serviço cadastrado.</p></div>
+    </section>
+
+    <section id="oilPanel" class="card section-card hidden">
+      <div class="section-heading"><div><div class="eyebrow">MANUTENÇÃO PREVENTIVA</div><h2>Nova troca de óleo</h2></div><button class="icon-btn" id="closeOil" aria-label="Fechar">✕</button></div>
+      <form id="oilForm">
+        <label>Data da troca<input id="oilDate" type="date" required></label>
+        <div class="form-grid">
+          <label>Quantidade de óleo (litros)<input id="oilQuantity" type="number" min="0.1" step="0.1" placeholder="Ex.: 1,8" required></label>
+          <label>Intervalo previsto (km)<input id="oilInterval" type="number" min="1" step="100" placeholder="Ex.: 2000" required></label>
+        </div>
+        <label>Marca e tipo do óleo<input id="oilType" type="text" maxlength="100" placeholder="Ex.: marca, viscosidade e especificação" required></label>
+        <label>Valor total (R$) — opcional<input id="oilCost" type="number" min="0" step="0.01" placeholder="Ex.: 75,00"></label>
+        <label>Observações (opcional)<input id="oilNotes" type="text" maxlength="180" placeholder="Ex.: filtro também substituído"></label>
+        <div id="oilPreview" class="preview">A próxima troca será calculada a partir da quilometragem acumulada atual.</div>
+        <div class="form-actions"><button type="button" class="secondary" id="cancelOil">Cancelar</button><button class="primary" type="submit">Salvar troca</button></div>
+      </form>
+    </section>
+
+    <section id="servicePanel" class="card section-card hidden">
+      <div class="section-heading"><div><div class="eyebrow">HISTÓRICO DA MOTOCICLETA</div><h2>Novo serviço</h2></div><button class="icon-btn" id="closeService" aria-label="Fechar">✕</button></div>
+      <form id="serviceForm">
+        <label>Data do serviço<input id="serviceDate" type="date" required></label>
+        <label>Tipo de serviço<input id="serviceType" type="text" maxlength="100" placeholder="Ex.: troca do pneu traseiro" required></label>
+        <div class="form-grid">
+          <label>Local / oficina<input id="servicePlace" type="text" maxlength="100" placeholder="Ex.: Oficina do João"></label>
+          <label>Valor do serviço (R$)<input id="serviceCost" type="number" min="0" step="0.01" placeholder="Ex.: 380,00" required></label>
+        </div>
+        <label>Observações (opcional)<input id="serviceNotes" type="text" maxlength="180" placeholder="Detalhes adicionais"></label>
+        <div class="preview" id="servicePreview">A quilometragem atual será vinculada automaticamente a este serviço.</div>
+        <div class="form-actions"><button type="button" class="secondary" id="cancelService">Cancelar</button><button class="primary" type="submit">Salvar serviço</button></div>
+      </form>
     </section>
 
     <section class="actions">
